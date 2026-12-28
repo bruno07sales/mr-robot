@@ -1,0 +1,1 @@
+articular cabeca 120;

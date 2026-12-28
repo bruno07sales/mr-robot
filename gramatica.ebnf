@@ -1,0 +1,20 @@
+programa = { comando } ;
+comando  = [ "var" | "const" ], ID, "=", expr, ";"
+         | "se", expr, bloco, [ "senao", bloco ]
+         | "repetir", expr, bloco | "parar", ";"
+         | ("andar" | "recuar" | "girar"), expr, ";"
+         | "articular", membro, expr, ";"
+         | ("mostrar" | "falar"), expr, ";"
+         | "treinar", "navegacao", "por", expr, ";"
+         | ("avaliar" | "executar"), "navegacao", ";" ;
+bloco    = "{", { comando }, "}" ;
+membro   = "braco_direito" | "braco_esquerdo" | "cabeca" ;
+expr     = conj, { "ou", conj } ;
+conj     = cmp, { "e", cmp } ;
+cmp      = soma, [ ("=="|"!="|"<"|">"|"<="|">="), soma ] ;
+soma     = termo, { ("+" | "-"), termo } ;
+termo    = unario, { ("*" | "%"), unario } ;
+unario   = ("-" | "nao"), unario | atomo ;
+atomo    = NUM | TEXTO | ID | "verdadeiro" | "falso"
+         | "(", expr, ")" | "sensor", nome ;
+nome     = "distancia" | "posicao_x" | "posicao_y" ;
